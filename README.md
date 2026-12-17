@@ -138,6 +138,9 @@ Gamma hotkeys require the Glider in **extended mode** or as the sole display. In
 | `Ctrl+Shift+F10` | Linux/GNOME: turn the laptop's built-in display on/off (`display.py laptop`; restores its previous position) |
 | `Ctrl+Shift+F11` | Linux/GNOME: turn the Glider's output off for 3 s and restore it (recovers a black panel; see below) |
 | `Ctrl+Shift+F12` | Re-detect Glider (after monitor hotplug) |
+| `Ctrl+Shift+'` | Linux/GNOME: aim the UScreen pen tablet at the Glider (`display.py pen glider`) |
+| `Alt+Shift+'` | Linux/GNOME: aim the pen tablet at the Dasung Paperlike (`display.py pen dasung`) |
+| `Ctrl+Alt+Shift+'` | Linux/GNOME: aim the pen tablet at the laptop screen (`display.py pen laptop`) |
 
 ## Setup
 

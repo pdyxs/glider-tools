@@ -11,6 +11,7 @@ Platform support:
     detect:      Linux (EDID scan), macOS (CoreGraphics), Windows (EnumDisplayDevices)
     reconnect:   Linux (GNOME, via gdctl)
     laptop:      Linux (GNOME, via gdctl)
+    pen:         Linux (GNOME, via gsettings)
 
 Examples:
     python display.py theme toggle
@@ -21,6 +22,7 @@ Examples:
     python display.py invert toggle               # Linux (stub)
     python display.py reconnect                   # Linux/GNOME: recover a black Glider
     python display.py laptop toggle               # Linux/GNOME: built-in display on/off
+    python display.py pen glider                  # Linux/GNOME: aim the UScreen tablet at a screen
 """
 
 import argparse
@@ -371,6 +373,52 @@ def cmd_laptop(args) -> None:
     print(f"laptop: {panel} on")
 
 
+# ── Pen tablet target (Linux/GNOME) ──────────────────────────────────────────
+
+# GNOME settings paths for UScreen's virtual input devices (vendor:product).
+PEN_DEVICES = [
+    ("org.gnome.desktop.peripherals.tablet",
+     "/org/gnome/desktop/peripherals/tablets/4553:0002/"),
+    ("org.gnome.desktop.peripherals.touchscreen",
+     "/org/gnome/desktop/peripherals/touchscreens/4553:0001/"),
+]
+PEN_TARGETS = {"glider": "Glider", "dasung": "Dasung", "laptop": None}
+
+
+def cmd_pen(args) -> None:
+    """Map the UScreen pen and touch input to one screen."""
+    import re
+    import subprocess
+
+    if platform.system() != "Linux":
+        raise SystemExit("pen: Linux (GNOME) only")
+
+    name = PEN_TARGETS[args.target]
+    if name is None:
+        connector = _builtin_connector()
+    else:
+        found = [re.sub(r"^card\d+-", "", e["connector"])
+                 for e in _detect_linux() if e["display"] == name]
+        if not found:
+            raise SystemExit(f"pen: no {name} screen connected")
+        connector = found[0]
+
+    # GNOME identifies a mapped screen by its EDID vendor, product and serial.
+    state = subprocess.run(
+        ["gdbus", "call", "--session", "-d", "org.gnome.Mutter.DisplayConfig",
+         "-o", "/org/gnome/Mutter/DisplayConfig",
+         "-m", "org.gnome.Mutter.DisplayConfig.GetCurrentState"],
+        capture_output=True, text=True, check=True).stdout
+    m = re.search(rf"\(\('{re.escape(connector)}', '([^']*)', '([^']*)', '([^']*)'\)", state)
+    if not m:
+        raise SystemExit(f"pen: GNOME doesn't list {connector}")
+    value = "[{}]".format(", ".join(f"'{v}'" for v in m.groups()))
+
+    for schema, path in PEN_DEVICES:
+        subprocess.run(["gsettings", "set", f"{schema}:{path}", "output", value], check=True)
+    print(f"pen -> {args.target} ({connector})")
+
+
 # ── macOS gamma / inversion (moved from glider.py) ──────────────────────────
 
 def _load_coregraphics():
@@ -506,6 +554,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("laptop", help="Turn the built-in display on/off (Linux/GNOME)")
     p.add_argument("state", nargs="?", default="toggle", choices=["on", "off", "toggle"])
     p.set_defaults(func=cmd_laptop)
+
+    # pen (Linux/GNOME)
+    p = sub.add_parser("pen", help="Aim the UScreen pen tablet at one screen (Linux/GNOME)")
+    p.add_argument("target", choices=list(PEN_TARGETS))
+    p.set_defaults(func=cmd_pen)
 
     # setlevel (macOS)
     p = sub.add_parser("setlevel", help="Set display gamma ramp via sine-curve midtone lift (macOS only)")

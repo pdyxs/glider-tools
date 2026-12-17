@@ -17,6 +17,7 @@ Ctrl+Shift+I      Glider/Mira inversion toggle
 Ctrl+Shift+F10    Laptop display on/off
 Ctrl+Shift+F11    Glider output off/on (recovers a black panel after plug-in)
 Ctrl+Shift+F12    Re-detect displays
+Ctrl+Shift+'      Pen tablet -> Glider
 
 Alt+Shift+1–4     Dasung mode (auto, text, graphic, video)
 Alt+Shift+Space   Dasung refresh
@@ -26,6 +27,9 @@ Alt+Shift+0       Dasung reset (threshold + inversion)
 Alt+Shift+\\      Theme toggle (dark/light)
 Alt+Shift+I       Dasung inversion toggle
 Alt+Shift+F12     Re-detect displays
+Alt+Shift+'       Pen tablet -> Dasung
+
+Ctrl+Alt+Shift+'  Pen tablet -> laptop screen
 
 Requirements
 ------------
@@ -327,6 +331,15 @@ def action_laptop_toggle() -> None:
         notify((result.stderr or result.stdout).strip() or "Laptop display toggle failed")
 
 
+def action_pen_target(target: str, label: str) -> None:
+    result = subprocess.run([PYTHON, DISPLAY_PY, "pen", target],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        notify((result.stderr or result.stdout).strip() or "Pen mapping failed")
+    else:
+        notify(f"Pen tablet -> {label}")
+
+
 # ── Dasung-specific actions ───────────────────────────────────────────────────
 
 def action_dasung_mode(mode: int) -> None:
@@ -401,6 +414,7 @@ def has_alt()   -> bool: return bool(pressed & ALT_KEYS)
 # Built after all action_* functions are defined (see register_bindings below)
 CTRL_SHIFT_BINDINGS: dict = {}
 ALT_SHIFT_BINDINGS:  dict = {}
+CTRL_ALT_SHIFT_BINDINGS: dict = {}
 
 
 def register_bindings() -> None:
@@ -423,6 +437,7 @@ def register_bindings() -> None:
         ecodes.KEY_F10:       action_laptop_toggle,
         ecodes.KEY_F11:       action_glider_reconnect,
         ecodes.KEY_F12:       action_redetect,
+        ecodes.KEY_APOSTROPHE: lambda: action_pen_target("glider", "Glider"),
     })
     ALT_SHIFT_BINDINGS.update({
         ecodes.KEY_1:         lambda: action_dasung_mode(1),
@@ -436,6 +451,10 @@ def register_bindings() -> None:
         ecodes.KEY_BACKSLASH: action_theme_toggle,
         ecodes.KEY_I:         action_dasung_invert,
         ecodes.KEY_F12:       action_redetect,
+        ecodes.KEY_APOSTROPHE: lambda: action_pen_target("dasung", "Paperlike"),
+    })
+    CTRL_ALT_SHIFT_BINDINGS.update({
+        ecodes.KEY_APOSTROPHE: lambda: action_pen_target("laptop", "laptop screen"),
     })
 
 
@@ -445,7 +464,9 @@ def dispatch(keycode: int) -> None:
     shift = has_shift()
     alt   = has_alt()
 
-    if ctrl and shift and not alt:
+    if ctrl and shift and alt:
+        action = CTRL_ALT_SHIFT_BINDINGS.get(keycode)
+    elif ctrl and shift and not alt:
         action = CTRL_SHIFT_BINDINGS.get(keycode)
     elif alt and shift and not ctrl:
         action = ALT_SHIFT_BINDINGS.get(keycode)
