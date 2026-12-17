@@ -1,0 +1,81 @@
+# 2026-10-24 - first boot on 0c41d3a (late-video restart + reset-cause log), 1.1.1 bitstream
+[     0.000]  System starting
+[     0.000]  Reset cause: por pin brownout d2 d1 cpu (RSR 00fe0000)
+[     0.000]  Serial number: 0019003b
+[     0.070]  Delay loop calibrated, iterations per us: 15
+[     0.070]  SPI Flash Mfg ID: ef
+[     0.070]  SPI Flash Type: 40
+[     0.071]  SPI Flash Capacity: 16
+[     0.130]  SPIFFS mounted
+[     0.349]  ADV7611 EDID status 01, size 128, sums 00/00, ext 0, input 81, features 0a
+[     0.349]  ADV7611 initialization done
+[     0.366]  PTN3460 up after 17 ms
+[     0.379]  PTN3460 readback value 29 (expected 29)
+[     0.396]  INA 40: Mfg ID = 5449, Die ID = 3220
+[     0.397]  INA 41: Mfg ID = 5449, Die ID = 3220
+[     0.398]  INA 42: Mfg ID = 5449, Die ID = 3220
+[     0.419]  CC status 0 6
+[     0.419]  PD power supply reset
+[     0.425]  TCPC p0 init ready
+[     0.427]  Setting input current limit to 0 V 0 mA
+[     0.427]  USB MUX set NONE, DISCONNECT, 0
+[     0.430]  C0 entering state PD_STATE_SNK_DISCONNECTED
+[     0.489]  C0 entering state PD_STATE_SNK_DISCONNECTED_DEBOUNCE
+[     0.604]  USB MUX set USB, CONNECT, 1
+[     0.604]  Setting orientation to flipped
+[     0.611]  C0 entering state PD_STATE_SNK_DISCOVERY
+[     0.624]  C0 Soft Rst
+[     0.632]  Checking valid input voltage 5000 mV
+[     0.632]  Req C0 [1] 5000mV 1500mA
+[     0.637]  C0 entering state PD_STATE_SNK_REQUESTED
+[     0.641]  C0 entering state PD_STATE_SNK_TRANSITION
+[     0.678]  C0 entering state PD_STATE_SNK_READY
+[     0.678]  Setting input current limit to 5000 V 1500 mA
+[     0.681]  VDM request
+[     0.687]  Loading bitstream 'fpga.bit'
+[     0.694]  VDM request
+[     0.773]  VDM request
+[     0.792]  VDM request
+[     0.793]  SVDM enter mode: VID 0000ff01, OPOS 1
+[     0.803]  VDM request
+[     0.803]  DP status ff018110
+[     0.843]  VDM request
+[     0.843]  DP config 00000406
+[     1.147]  Bitstream loading took 460 ms
+[     1.147]  FPGA is up after 0 ms.
+[     1.147]  Waiting for FPGA CSR access
+[     1.247]  FPGA up after 100 ms
+[     1.447]  VN: -15.04 V
+[     1.447]  VGL: -20.46 V
+[     1.647]  VP: 14.73 V
+[     1.647]  VGH: 25.25 V
+[     1.847]  VCOM: -2.33 V
+[     1.851]  Requesting DP input
+[     1.851]  PTN3460 up after 0 ms
+[     1.865]  PTN3460 readback value 29 (expected 29)
+[     1.865]  Syncing AUX polarity to CC polarity 1
+[     1.868]  DP enabled
+[     1.868]  FPGA started with status 21
+[     1.869]  Input status 01 debug 86, measured 0 x 0, total 0 x 0
+[   318.829]  Input status 01 debug 9e, measured 1592 x 15, total 1680 x 16
+[   319.231]  Input status 01 debug 9e, measured 0 x 0, total 1680 x 7
+[   319.441]  Input status 3c debug 8e, measured 1600 x 1200, total 1680 x 1242
+[   319.441]  Video arrived after pipeline start; restarting with live input
+[   319.473]  Loading bitstream 'fpga.bit'
+[   319.835]  Bitstream loading took 362 ms
+[   319.835]  FPGA is up after 0 ms.
+[   319.835]  Waiting for FPGA CSR access
+[   319.935]  FPGA up after 100 ms
+[   320.135]  VN: -15.01 V
+[   320.135]  VGL: -20.41 V
+[   320.335]  VP: 14.73 V
+[   320.335]  VGH: 25.28 V
+[   320.535]  VCOM: -2.33 V
+[   320.539]  Requesting DP input
+[   320.539]  PTN3460 up after 0 ms
+[   320.553]  PTN3460 readback value 29 (expected 29)
+[   320.554]  Syncing AUX polarity to CC polarity 1
+[   320.556]  DP enabled
+[   320.556]  FPGA started with status 21
+[   320.557]  Input status 19 debug 8a, measured 1600 x 1200, total 1680 x 1242
+[   320.760]  Input status 3c debug 8a, measured 1600 x 1200, total 1680 x 1242

@@ -1,0 +1,26 @@
+# 2026-10-24 - after display.py reconnect on the 0c41d3a no-signal boot
+[    62.591]  Input status 01 debug 9e, measured 62 x 2, total 1680 x 1
+[    62.792]  Input status 01 debug 9e, measured 446 x 0, total 1680 x 3
+[    62.993]  Input status 01 debug 9e, measured 1600 x 1200, total 1680 x 1242
+[    63.194]  Input status 3c debug 8e, measured 1600 x 1200, total 1680 x 1242
+[    63.194]  Video arrived after pipeline start; restarting with live input
+[    63.226]  Loading bitstream 'fpga.bit'
+[    63.598]  Bitstream loading took 372 ms
+[    63.598]  FPGA is up after 0 ms.
+[    63.598]  Waiting for FPGA CSR access
+[    63.698]  FPGA up after 100 ms
+[    63.898]  VN: -4.31 V
+[    63.898]  VGL: -9.75 V
+[    64.098]  VN: -15.04 V
+[    64.098]  VGL: -20.47 V
+[    64.298]  VP: 14.73 V
+[    64.298]  VGH: 25.25 V
+[    64.498]  VCOM: -2.33 V
+[    64.502]  Requesting DP input
+[    64.502]  PTN3460 up after 0 ms
+[    64.516]  PTN3460 readback value 29 (expected 29)
+[    64.517]  Syncing AUX polarity to CC polarity 1
+[    64.519]  DP enabled
+[    64.519]  FPGA started with status 21
+[    64.520]  Input status 19 debug 8a, measured 1600 x 1200, total 1680 x 1242
+[    64.723]  Input status 3c debug 8a, measured 1600 x 1200, total 1680 x 1242

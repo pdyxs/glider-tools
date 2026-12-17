@@ -1,0 +1,59 @@
+# 2026-10-24 - NO SIGNAL after a replug, firmware 0c41d3a
+[     0.000]  System starting
+[     0.000]  Reset cause: por pin brownout d2 d1 cpu (RSR 00fe0000)
+[     0.000]  Serial number: 0019003b
+[     0.070]  Delay loop calibrated, iterations per us: 15
+[     0.070]  SPI Flash Mfg ID: ef
+[     0.070]  SPI Flash Type: 40
+[     0.071]  SPI Flash Capacity: 16
+[     0.130]  SPIFFS mounted
+[     0.349]  ADV7611 EDID status 01, size 128, sums 00/00, ext 0, input 81, features 0a
+[     0.349]  ADV7611 initialization done
+[     0.366]  PTN3460 up after 17 ms
+[     0.379]  PTN3460 readback value 29 (expected 29)
+[     0.396]  INA 40: Mfg ID = 5449, Die ID = 3220
+[     0.397]  INA 41: Mfg ID = 5449, Die ID = 3220
+[     0.398]  INA 42: Mfg ID = 5449, Die ID = 3220
+[     0.419]  CC status 0 6
+[     0.419]  PD power supply reset
+[     0.425]  TCPC p0 init ready
+[     0.427]  Setting input current limit to 0 V 0 mA
+[     0.427]  USB MUX set NONE, DISCONNECT, 0
+[     0.430]  C0 entering state PD_STATE_SNK_DISCONNECTED
+[     0.489]  C0 entering state PD_STATE_SNK_DISCONNECTED_DEBOUNCE
+[     0.604]  USB MUX set USB, CONNECT, 1
+[     0.604]  Setting orientation to flipped
+[     0.611]  C0 entering state PD_STATE_SNK_DISCOVERY
+[     0.624]  C0 Soft Rst
+[     0.632]  Checking valid input voltage 5000 mV
+[     0.632]  Req C0 [1] 5000mV 1500mA
+[     0.637]  C0 entering state PD_STATE_SNK_REQUESTED
+[     0.641]  C0 entering state PD_STATE_SNK_TRANSITION
+[     0.678]  C0 entering state PD_STATE_SNK_READY
+[     0.678]  Setting input current limit to 5000 V 1500 mA
+[     0.681]  VDM request
+[     0.687]  Loading bitstream 'fpga.bit'
+[     0.694]  VDM request
+[     0.766]  VDM request
+[     0.784]  VDM request
+[     0.784]  SVDM enter mode: VID 0000ff01, OPOS 1
+[     0.804]  VDM request
+[     0.804]  DP status ff018110
+[     0.843]  VDM request
+[     0.843]  DP config 00000406
+[     1.144]  Bitstream loading took 457 ms
+[     1.145]  FPGA is up after 0 ms.
+[     1.145]  Waiting for FPGA CSR access
+[     1.245]  FPGA up after 100 ms
+[     1.445]  VN: -15.04 V
+[     1.445]  VGL: -20.46 V
+[     1.645]  VP: 14.76 V
+[     1.645]  VGH: 25.34 V
+[     1.845]  VCOM: -2.33 V
+[     1.849]  Requesting DP input
+[     1.849]  PTN3460 up after 0 ms
+[     1.863]  PTN3460 readback value 29 (expected 29)
+[     1.863]  Syncing AUX polarity to CC polarity 1
+[     1.866]  DP enabled
+[     1.866]  FPGA started with status 21
+[     1.867]  Input status 01 debug 86, measured 0 x 0, total 0 x 0

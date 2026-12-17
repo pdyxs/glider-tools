@@ -1,0 +1,41 @@
+# 2026-10-24 - second display.py reconnect, on the black panel
+[   335.045]  Live video lost; reloading FPGA into internal source
+[   335.077]  Loading bitstream 'fpga.bit'
+[   335.447]  Bitstream loading took 370 ms
+[   335.448]  FPGA is up after 0 ms.
+[   335.448]  Waiting for FPGA CSR access
+[   335.548]  FPGA up after 100 ms
+[   335.751]  VN: -15.04 V
+[   335.751]  VGL: -20.46 V
+[   335.951]  VP: 7.99 V
+[   335.951]  VGH: 8.61 V
+[   336.151]  VP: 14.73 V
+[   336.151]  VGH: 25.26 V
+[   336.351]  VCOM: -2.32 V
+[   336.355]  Requesting DP input
+[   336.355]  PTN3460 up after 0 ms
+[   336.369]  PTN3460 readback value 29 (expected 29)
+[   336.370]  Syncing AUX polarity to CC polarity 1
+[   336.372]  FPGA started with status 21
+[   337.072]  Suspending system
+[   337.092]  System suspended
+[   338.095]  Waking system: 0x04
+[   338.109]  Loading bitstream 'fpga.bit'
+[   338.480]  Bitstream loading took 371 ms
+[   338.480]  FPGA is up after 0 ms.
+[   338.481]  Waiting for FPGA CSR access
+[   338.581]  FPGA up after 100 ms
+[   338.781]  VN: -15.00 V
+[   338.781]  VGL: -20.42 V
+[   338.981]  VP: 4.58 V
+[   338.981]  VGH: 3.82 V
+[   339.181]  VP: 14.73 V
+[   339.181]  VGH: 25.27 V
+[   339.381]  VCOM: -2.33 V
+[   339.385]  Requesting DP input
+[   339.385]  PTN3460 up after 0 ms
+[   339.399]  PTN3460 readback value 29 (expected 29)
+[   339.401]  Syncing AUX polarity to CC polarity 1
+[   339.404]  FPGA started with status 21
+[   339.405]  Input status 19 debug 8a, measured 1600 x 1200, total 1680 x 1242
+[   339.606]  Input status 3c debug 8a, measured 1600 x 1200, total 1680 x 1242

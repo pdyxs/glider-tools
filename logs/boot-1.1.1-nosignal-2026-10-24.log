@@ -1,0 +1,49 @@
+# 2026-10-24 - NO SIGNAL on plug-in; 1.1.1 + patches (5d826b9) + 1.1.1 fpga-8bit-mono.bit
+[     0.000]  System starting
+[     0.000]  Serial number: 0019003b
+[     0.070]  Delay loop calibrated, iterations per us: 15
+[     0.070]  SPI Flash Mfg ID: ef
+[     0.070]  SPI Flash Type: 40
+[     0.070]  SPI Flash Capacity: 16
+[     0.131]  SPIFFS mounted
+[     0.351]  ADV7611 EDID status 01, size 128, sums 00/00, ext 0, input 81, features 0a
+[     0.351]  ADV7611 initialization done
+[     0.368]  PTN3460 up after 17 ms
+[     0.381]  PTN3460 readback value 29 (expected 29)
+[     0.400]  INA 40: Mfg ID = 5449, Die ID = 3220
+[     0.401]  INA 41: Mfg ID = 5449, Die ID = 3220
+[     0.403]  INA 42: Mfg ID = 5449, Die ID = 3220
+[     0.423]  CC status 0 6
+[     0.423]  PD power supply reset
+[     0.429]  TCPC p0 init ready
+[     0.432]  Setting input current limit to 0 V 0 mA
+[     0.432]  USB MUX set NONE, DISCONNECT, 0
+[     0.434]  C0 entering state PD_STATE_SNK_DISCONNECTED
+[     0.493]  C0 entering state PD_STATE_SNK_DISCONNECTED_DEBOUNCE
+[     0.608]  USB MUX set USB, CONNECT, 1
+[     0.608]  Setting orientation to flipped
+[     0.616]  C0 entering state PD_STATE_SNK_DISCOVERY
+[     0.629]  Checking valid input voltage 5000 mV
+[     0.629]  Req C0 [1] 5000mV 1500mA
+[     0.634]  C0 entering state PD_STATE_SNK_REQUESTED
+[     0.638]  C0 entering state PD_STATE_SNK_TRANSITION
+[     0.676]  C0 entering state PD_STATE_SNK_READY
+[     0.676]  Setting input current limit to 5000 V 1500 mA
+[     0.679]  Loading bitstream 'fpga.bit'
+[     1.075]  Bitstream loading took 396 ms
+[     1.075]  FPGA is up after 0 ms.
+[     1.075]  Waiting for FPGA CSR access
+[     1.175]  FPGA up after 100 ms
+[     1.383]  VN: -15.04 V
+[     1.383]  VGL: -20.45 V
+[     1.583]  VP: 5.54 V
+[     1.583]  VGH: 5.24 V
+[     1.783]  VP: 14.76 V
+[     1.783]  VGH: 25.34 V
+[     1.983]  VCOM: -2.33 V
+[     1.987]  Requesting DP input
+[     1.987]  PTN3460 up after 0 ms
+[     2.001]  PTN3460 readback value 29 (expected 29)
+[     2.001]  Syncing AUX polarity to CC polarity 1
+[     2.004]  FPGA started with status 21
+[     2.005]  Input status 01 debug 86, measured 0 x 0, total 0 x 0
