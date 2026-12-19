@@ -132,11 +132,11 @@ def detect_displays(quiet: bool = False) -> None:
     mira_connected   = False
     try:
         import hid
-        for d in hid.enumerate():
-            if d.get("vendor_id") == 0x1209 and d.get("product_id") == 0xAE86:
-                glider_connected = True
-            if d.get("vendor_id") == 0x0416 and d.get("product_id") == 0x5020:
-                mira_connected = True
+        # Filter by vid/pid: an unfiltered hid.enumerate() probes every HID
+        # device on the bus and stalls ~4s on this machine's hubs/adapters,
+        # which delayed every hotkey since detection runs on each press.
+        glider_connected = bool(hid.enumerate(0x1209, 0xAE86))
+        mira_connected   = bool(hid.enumerate(0x0416, 0x5020))
     except Exception as e:
         print(f"HID detection error: {e}", flush=True)
 
